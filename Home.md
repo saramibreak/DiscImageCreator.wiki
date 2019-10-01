@@ -169,49 +169,54 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
         DiscImageCreator.exe fd [DriveLetter] foo.bin
 
 ## All commands and options
-        cd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/a (val)]
-           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/m]
-           [/p] [/ms] [/vn] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/ns] [/s (val)]
+        cd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/a (val)] [/aj] [/p]
+           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/m] [/ms]
+           [/vn (val)] [/vnc] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/nl] [/ns] [/s (val)]
                 Dump a CD from A to Z
                 For PLEXTOR or drive that can scramble Dumping
         swap <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/a (val)]
            [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/m]
-           [/p] [/ms] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/ns] [/s (val)] [/74]
+           [/p] [/ms] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/nl] [/ns] [/s (val)] [/74]
                 Dump a CD from A to Z using swap trick
                 For no PLEXTOR or drive that can't scramble dumping
         data <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
              [/q] [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)]
-             [/sf (val)] [/sk (val1) (val2)] [/ss] [/r] [/np] [/nq] [/nr] [/ns] [/s (val)]
+             [/sf (val)] [/sk (val1) (val2)] [/ss] [/r] [/np] [/nq] [/nr] [/s (val)]
                 Dump a CD from start to end (using 'all' flag)
                 For no PLEXTOR or drive that can't scramble dumping
         audio <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
               [/q] [/a (val)] [/c2 (val1) (val2) (val3) (val4)]
-              [/be (str) or /d8] [/sf (val)] [/np] [/nq] [/nr] [/ns] [/s (val)]
+              [/be (str) or /d8] [/sf (val)] [/np] [/nq] [/nr] [/s (val)]
                 Dump a CD from start to end (using 'cdda' flag)
                 For dumping a lead-in, lead-out mainly
         gd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/be (str) or /d8]
-           [/c2 (val1) (val2) (val3) (val4)] [/np] [/nq] [/nr] [/ns] [/s (val)]
+           [/c2 (val1) (val2) (val3) (val4)] [/np] [/nq] [/nr] [/s (val)]
                 Dump a HD area of GD from A to Z
         dvd <DriveLetter> <Filename> <DriveSpeed(0-16)> [/c] [/f (val)] [/raw] [/q]
+            [/r (startLBA) (EndLBA)]
                 Dump a DVD from A to Z
         xbox <DriveLetter> <Filename> <DriveSpeed(0-16)> [/f (val)] [/q]
-                Dump a disc from A to Z
+                Dump a xbox disc from A to Z
         xboxswap <DriveLetter> <Filename> <DriveSpeed(0-16)>
-                                          <StartLBAOfSecuritySector_1>
-                                          <StartLBAOfSecuritySector_2>
+                                          <StartLBAOfSecuritySector1>
+                                          <StartLBAOfSecuritySector2>
                                                          :
-                                          <StartLBAOfSecuritySector_16> [/f (val)] [/q]
+                                          <StartLBAOfSecuritySector16> [/f (val)] [/q]
                 Dump a Xbox disc from A to Z using swap trick
         xgd2swap <DriveLetter> <Filename> <DriveSpeed(0-16)> <AllSectorLength>
-                  <StartLBAOfSecuritySector_1> <StartLBAOfSecuritySector_2> [/f (val)] [/q]
+                 <StartLBAOfSecuritySector1> <StartLBAOfSecuritySector2> [/f (val)] [/q]
                 Dump a XGD2 disc from A to Z using swap trick
         xgd3swap <DriveLetter> <Filename> <DriveSpeed(0-16)> <AllSectorLength>
-                  <StartLBAOfSecuritySector_1> <StartLBAOfSecuritySector_2> [/f (val)] [/q]
+                 <StartLBAOfSecuritySector1> <StartLBAOfSecuritySector2> [/f (val)] [/q]
                 Dump a XGD3 disc from A to Z using swap trick
+        sacd <DriveLetter> <Filename> <DriveSpeed(0-16)>
+                Dump a Super Audio CD from A to Z
         bd <DriveLetter> <Filename> <DriveSpeed(0-12)> [/f (val)] [/q]
                 Dump a BD from A to Z
         fd <DriveLetter> <Filename>
                 Dump a floppy disk
+        disk <DriveLetter> <Filename>
+                Dump a removable media other than floppy
         stop <DriveLetter>
                 Spin off the disc
         start <DriveLetter>
@@ -275,7 +280,11 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         For PlayStation
         /vn     Search specific bytes
                         For VideoNow
-                        val     insert empty bytes in the head of the 1st track if value is set
+                        val     Combined offset is shifted for negative direction if positive value is set
+        /vnc    Search specific bytes
+                        For VideoNow Color
+        /aj     Search specific bytes
+                        For Atari Jaguar CD
     Option (for CD SubChannel)
         /np     Not fix SubP
         /nq     Not fix SubQ
@@ -292,7 +301,8 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                                 2: read next & next next sub (slow, precision)
     Option (for DVD)
         /c      Log Copyright Management Information
-        /raw    Dumping DVD by raw (2064 byte/sector)
+        /r      Read DVD from the reverse
+        /raw    Dumping DVD by raw (2064 or 2384 bytes/sector)
                         Comfirmed drive: Mediatec MT chip (Lite-on etc.), PLEXTOR
                                        Hitachi-LG GDR, GCC
                          -> GDR (8082N, 8161B to 8164B) and GCC (4160N, 4240N to 4247N)
