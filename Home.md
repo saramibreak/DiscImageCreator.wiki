@@ -170,22 +170,23 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
 
 ## All commands and options
         cd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/a (val)] [/aj] [/p]
-           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/m] [/ms]
-           [/vn (val)] [/vnc] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/nl] [/ns] [/s (val)]
+           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/ms]
+           [/vn (val)] [/vnc] [/vnx] [/mscf] [/sf (val)] [/ss] [/np] [/nq] [/nr]
+           [/nl] [/ns] [/s (val)]
                 Dump a CD from A to Z
                 For PLEXTOR or drive that can scramble Dumping
         swap <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/a (val)]
-           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/m]
+           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
            [/p] [/ms] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/nl] [/ns] [/s (val)] [/74]
                 Dump a CD from A to Z using swap trick
                 For no PLEXTOR or drive that can't scramble dumping
         data <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
-             [/q] [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)]
+             [/q] [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
              [/sf (val)] [/sk (val1) (val2)] [/ss] [/r] [/np] [/nq] [/nr] [/s (val)]
                 Dump a CD from start to end (using 'all' flag)
                 For no PLEXTOR or drive that can't scramble dumping
         audio <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
-              [/q] [/a (val)] [/c2 (val1) (val2) (val3) (val4)]
+              [/q] [/a (val)] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
               [/be (str) or /d8] [/sf (val)] [/np] [/nq] [/nr] [/s (val)]
                 Dump a CD from start to end (using 'cdda' flag)
                 For dumping a lead-in, lead-out mainly
@@ -193,7 +194,7 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
            [/c2 (val1) (val2) (val3) (val4)] [/np] [/nq] [/nr] [/s (val)]
                 Dump a HD area of GD from A to Z
         dvd <DriveLetter> <Filename> <DriveSpeed(0-16)> [/c] [/f (val)] [/raw] [/q]
-            [/r (startLBA) (EndLBA)]
+            [/r (startLBA) (EndLBA)] [/avdp] [/ps]
                 Dump a DVD from A to Z
         xbox <DriveLetter> <Filename> <DriveSpeed(0-16)> [/f (val)] [/q]
                 Dump a xbox disc from A to Z
@@ -211,7 +212,7 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                 Dump a XGD3 disc from A to Z using swap trick
         sacd <DriveLetter> <Filename> <DriveSpeed(0-16)>
                 Dump a Super Audio CD from A to Z
-        bd <DriveLetter> <Filename> <DriveSpeed(0-12)> [/f (val)] [/q]
+        bd <DriveLetter> <Filename> <DriveSpeed(0-12)> [/f (val)] [/q] [/avdp]
                 Dump a BD from A to Z
         fd <DriveLetter> <Filename>
                 Dump a floppy disk
@@ -235,11 +236,11 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                 Parse Alchohol 120/52 mds file and output to readable format
         merge <plextor image file> <optiarc image file>
                 merge the two files (for physical error protection)
-    Option (generic)
+        Option (generic)
         /f      Use 'Force Unit Access' flag to delete the drive cache
                         val     delete per specified value (default: 1)
         /q      Disable beep
-    Option (for CD read mode)
+        Option (for CD read mode)
         /a      Add CD offset manually (Only Audio CD)
                         val     samples value
         /be     Use 0xbe as the opcode for Reading CD forcibly
@@ -253,16 +254,15 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         val3    first LBA to reread (default: 0)
                         val4    last LBA to reread (default: end-of-sector)
                                 val3, 4 is used when val2 is 1
-        /m      Use if MCN exists in the first pregap sector of the track
-                        For some PC-Engine
         /p      Dumping the AMSF from 00:00:00 to 00:01:74
                         For SagaFrontier Original Sound Track (Disc 3) etc.
-                        Support drive: PLEXTOR PX-W5224, PREMIUM, PREMIUM2
+                        Support drive: PLEXTOR PX-W4012, 5224, PREMIUM, PREMIUM2
                                        PX-704, 708, 712, 714, 716, 755, 760
         /r      Read CD from the reverse
                         For Alpha-Disc, Tages (very slow)
         /ms     Read the lead-out of 1st session and the lead-in of 2nd session
                         For Multi-session
+        /74     Read the lead-out about 74:00:00
         /74     Read the lead-out about 74:00:00
                         For ring data (a.k.a Saturn Ring) of Sega Saturn
         /sf     Scan file to detect protect. If reading error exists,
@@ -283,9 +283,13 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         val     Combined offset is shifted for negative direction if positive value is set
         /vnc    Search specific bytes
                         For VideoNow Color
+        /vnx    Search specific bytes
+                        For VideoNow XP
         /aj     Search specific bytes
                         For Atari Jaguar CD
-    Option (for CD SubChannel)
+        /mscf   Extract MicroSoftCabFile (.cab)
+                        For output exe file info in detail
+        Option (for CD SubChannel)
         /np     Not fix SubP
         /nq     Not fix SubQ
         /nr     Not fix SubRtoW
@@ -299,7 +303,7 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         val     0: no read next sub (fast, but lack precision)
                                 1: read next sub (normal, this val is default)
                                 2: read next & next next sub (slow, precision)
-    Option (for DVD)
+        Option (for DVD)
         /c      Log Copyright Management Information
         /r      Read DVD from the reverse
         /raw    Dumping DVD by raw (2064 or 2384 bytes/sector)
@@ -307,3 +311,7 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                                        Hitachi-LG GDR, GCC
                          -> GDR (8082N, 8161B to 8164B) and GCC (4160N, 4240N to 4247N)
                             supports GC/Wii dumping
+        /avdp   Use Anchor Volume Descriptor Pointer as file length
+        /ps     The sector is padded when reading error occurs
+                        val     0: Padded by 0x00
+                        val     1: Padded by 0xAA
