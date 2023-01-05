@@ -10,6 +10,11 @@ Welcome to the DiscImageCreator wiki!
  
  About other options, run exe without args to get detail info.
 
+### Dumping Guide for Audio CD
+ If you adjust the offset for Audio CD, use /vrfy
+
+        DiscImageCreator.exe cd [DriveLetter] foo.bin [DriveSpeed(0-72)] /vrfy 1
+
 ### Dumping Guide for CD with swap
 #### Preparation
  create the audio trap disc in advance.  
