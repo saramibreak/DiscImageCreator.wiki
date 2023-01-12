@@ -174,54 +174,54 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
         DiscImageCreator.exe fd [DriveLetter] foo.bin
 
 ## All commands and options
-        cd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/a (val)] [/aj] [/p]
+        cd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/d] [/a (val)] [/aj] [/p]
            [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/ms]
            [/vn (val)] [/vnc] [/vnx] [/mscf] [/sf (val)] [/ss] [/np] [/nq] [/nr]
            [/nl] [/ns] [/s (val)] [/vrfy (val)]
                 Dump a CD from A to Z
                 For PLEXTOR or drive that can scramble Dumping
-        swap <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/a (val)]
+        swap <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/d] [/a (val)]
            [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
            [/p] [/ms] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/nl] [/ns] [/s (val)] [/74]
                 Dump a CD from A to Z using swap trick
                 For no PLEXTOR or drive that can't scramble dumping
         data <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
-             [/q] [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
+             [/q] [/d] [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
              [/sf (val)] [/sk (val1) (val2)] [/ss] [/r] [/np] [/nq] [/nr] [/s (val)]
                 Dump a CD from start to end (using 'all' flag)
                 For no PLEXTOR or drive that can't scramble dumping
         audio <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
-              [/q] [/a (val)] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
+              [/q] [/d] [/a (val)] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
               [/be (str) or /d8] [/sf (val)] [/np] [/nq] [/nr] [/s (val)]
                 Dump a CD from start to end (using 'cdda' flag)
                 For dumping a lead-in, lead-out mainly
-        gd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/be (str) or /d8]
-           [/c2 (val1) (val2) (val3) (val4)] [/np] [/nq] [/nr] [/s (val)]
+        gd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/d] [/be (str) or /d8]
+           [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/np] [/nq] [/nr] [/s (val)]
                 Dump a HD area of GD from A to Z
-        dvd <DriveLetter> <Filename> <DriveSpeed(0-16)> [/c] [/f (val)] [/raw] [/q]
-            [/r (startLBA) (EndLBA)] [/avdp] [/ps (val)] [/rr (val)]
+        dvd <DriveLetter> <Filename> <DriveSpeed(0-16)> [/c] [/f (val)] [/raw] [/q] [/d]
+            [/r (startLBA) (EndLBA)] [/avdp] [/ps (val)] [/rr (val)] [/sk (val)]
                 Dump a DVD from A to Z
-        xbox <DriveLetter> <Filename> <DriveSpeed(0-16)> [/f (val)] [/q] [/nss (val)]
+        xbox <DriveLetter> <Filename> <DriveSpeed(0-16)> [/f (val)] [/q] [/d] [/nss (val)] [/rr (val)]
                 Dump a xbox disc from A to Z
         xboxswap <DriveLetter> <Filename> <DriveSpeed(0-16)>
                                           <StartLBAOfSecuritySector1>
                                           <StartLBAOfSecuritySector2>
                                                          :
-                                          <StartLBAOfSecuritySector16> [/f (val)] [/q]
+                                          <StartLBAOfSecuritySector16> [/f (val)] [/q] [/d]
                 Dump a Xbox disc from A to Z using swap trick
         xgd2swap <DriveLetter> <Filename> <DriveSpeed(0-16)> <AllSectorLength>
-                 <StartLBAOfSecuritySector1> <StartLBAOfSecuritySector2> [/f (val)] [/q]
+                 <StartLBAOfSecuritySector1> <StartLBAOfSecuritySector2> [/f (val)] [/q] [/d]
                 Dump a XGD2 disc from A to Z using swap trick
         xgd3swap <DriveLetter> <Filename> <DriveSpeed(0-16)> <AllSectorLength>
-                 <StartLBAOfSecuritySector1> <StartLBAOfSecuritySector2> [/f (val)] [/q]
+                 <StartLBAOfSecuritySector1> <StartLBAOfSecuritySector2> [/f (val)] [/q] [/d]
                 Dump a XGD3 disc from A to Z using swap trick
-        sacd <DriveLetter> <Filename> <DriveSpeed(0-16)>
+        sacd <DriveLetter> <Filename> <DriveSpeed(0-16)> [/q] [/d]
                 Dump a Super Audio CD from A to Z
-        bd <DriveLetter> <Filename> <DriveSpeed(0-12)> [/f (val)] [/q] [/avdp] [/rr (val)]
+        bd <DriveLetter> <Filename> <DriveSpeed(0-12)> [/f (val)] [/q] [/d] [/avdp] [/rr (val)]
                 Dump a BD from A to Z
-        fd <DriveLetter> <Filename>
+        fd <DriveLetter> <Filename> [/d]
                 Dump a floppy disk
-        disk <DriveLetter> <Filename>
+        disk <DriveLetter> <Filename> [/d]
                 Dump a removable media other than floppy
         stop <DriveLetter>
                 Spin off the disc
@@ -241,16 +241,18 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                 Parse Alchohol 120/52 mds file and output to readable format
         merge <plextor image file> <optiarc image file>
                 merge the two files (for physical error protection)
-    Option (generic)
+        Option (generic)
         /f      Use 'Force Unit Access' flag to delete the drive cache
                         val     delete per specified value (default: 1)
         /q      Disable beep
-    Option (for CD read mode)
+        /d      Generate hash SHA-224, SHA-256, SHA-384, SHA-512
+        Option (for CD read mode)
         /a      Add CD offset manually (Only Audio CD)
                         val     samples value
         /vrfy   Check non-zero byte in the lead-out and pregap of 1st track (Only Audio CD)
                         val     0: audio cd can be read without offset (default)
-                                1: audio cd can be read with offset and select 'y' then read without offset or select 'n' then not read
+                                1: audio cd can be read with offset
+                                    and select 'y' then read without offset or select 'n' then not read
                                 2: logs are only generated with offset
         /be     Use 0xbe as the opcode for Reading CD forcibly
                         str      raw: sub channel mode is raw (default)
@@ -299,7 +301,7 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         For output exe file info in detail
         /mr     Multi sector reading of the lead-out for 0xf1 drive
                         val     retry count (default 50)
-    Option (for CD SubChannel)
+        Option (for CD SubChannel)
         /np     Not fix SubP
         /nq     Not fix SubQ
         /nr     Not fix SubRtoW
@@ -313,10 +315,12 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         val     0: no read next sub (fast, but lack precision)
                                 1: read next sub (normal, this val is default)
                                 2: read next & next next sub (slow, precision)
-    Option (for DVD)
+        Option (for DVD)
         /c      Log Copyright Management Information
         /rr     Retry reading when error occurs
                         val     Max retry value (default: 10)
+        /sk     Skip sector for protect (ARccOS, RipGuard)
+                        val     sector num
         /nss    No skip reading SS sectors (only XBOX)
                         val     Max retry value (default: 100)
         /r      Read DVD from the reverse
@@ -330,3 +334,5 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         val     0: Padded by 0x00
                         val     1: Padded by 0xAA
         /re     Resume raw (GC/Wii) dumping
+        /fix    Redump specified frame when completed raw (GC/Wii) dumping but failed to unscramble
+                        val     frame number that unscrambler.exe showed in the command line screen
