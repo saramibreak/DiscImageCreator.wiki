@@ -10,11 +10,6 @@ Welcome to the DiscImageCreator wiki!
  
  About other options, run exe without args to get detail info.
 
-### Dumping Guide for Audio CD
- If you adjust the offset for Audio CD, use /vrfy
-
-        DiscImageCreator.exe cd [DriveLetter] foo.bin [DriveSpeed(0-72)] /vrfy 1
-
 ### Dumping Guide for CD with swap
 #### Preparation
  create the audio trap disc in advance.  
@@ -175,28 +170,28 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
 
 ## All commands and options
         cd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/d] [/a (val)] [/aj] [/p]
-           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/ms]
+           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4) (val5)] [/f (val)] [/ms]
            [/vn (val)] [/vnc] [/vnx] [/mscf] [/sf (val)] [/ss] [/np] [/nq] [/nr]
-           [/nl] [/ns] [/s (val)] [/vrfy (val)]
+           [/nl] [/ns] [/s (val)]
                 Dump a CD from A to Z
                 For PLEXTOR or drive that can scramble Dumping
         swap <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/d] [/a (val)]
-           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
+           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4) (val5)] [/f (val)]
            [/p] [/ms] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/nl] [/ns] [/s (val)] [/74]
                 Dump a CD from A to Z using swap trick
                 For no PLEXTOR or drive that can't scramble dumping
         data <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
-             [/q] [/d] [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
+             [/q] [/d] [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4) (val5)] [/f (val)]
              [/sf (val)] [/sk (val1) (val2)] [/ss] [/r] [/np] [/nq] [/nr] [/s (val)]
                 Dump a CD from start to end (using 'all' flag)
                 For no PLEXTOR or drive that can't scramble dumping
         audio <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
-              [/q] [/d] [/a (val)] [/c2 (val1) (val2) (val3) (val4)] [/f (val)]
+              [/q] [/d] [/a (val)] [/c2 (val1) (val2) (val3) (val4) (val5)] [/f (val)]
               [/be (str) or /d8] [/sf (val)] [/np] [/nq] [/nr] [/s (val)]
                 Dump a CD from start to end (using 'cdda' flag)
                 For dumping a lead-in, lead-out mainly
         gd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/d] [/be (str) or /d8]
-           [/c2 (val1) (val2) (val3) (val4)] [/f (val)] [/np] [/nq] [/nr] [/s (val)]
+           [/c2 (val1) (val2) (val3) (val4) (val5)] [/f (val)] [/np] [/nq] [/nr] [/s (val)]
                 Dump a HD area of GD from A to Z
         dvd <DriveLetter> <Filename> <DriveSpeed(0-16)> [/c] [/f (val)] [/raw] [/q] [/d]
             [/r (startLBA) (EndLBA)] [/avdp] [/ps (val)] [/rr (val)] [/sk (val)]
@@ -241,29 +236,26 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                 Parse Alchohol 120/52 mds file and output to readable format
         merge <plextor image file> <optiarc image file>
                 merge the two files (for physical error protection)
-        Option (generic)
+Option (generic)
         /f      Use 'Force Unit Access' flag to delete the drive cache
                         val     delete per specified value (default: 1)
         /q      Disable beep
-        /d      Generate hash SHA-224, SHA-256, SHA-384, SHA-512
-        Option (for CD read mode)
+        /d      Generate hash SHA-224, SHA-256, SHA-384, SHA-512, XXH3 64, XXH3 128
+Option (for CD read mode)
         /a      Add CD offset manually (Only Audio CD)
                         val     samples value
-        /vrfy   Check non-zero byte in the lead-out and pregap of 1st track (Only Audio CD)
-                        val     0: audio cd can be read without offset (default)
-                                1: audio cd can be read with offset
-                                    and select 'y' then read without offset or select 'n' then not read
-                                2: logs are only generated with offset
         /be     Use 0xbe as the opcode for Reading CD forcibly
                         str      raw: sub channel mode is raw (default)
                                 pack: sub channel mode is pack
         /d8     Use 0xd8 as the opcode for Reading CD forcibly
         /c2     Continue reading CD to recover C2 error existing sector
                         val1    value to reread (default: 4000)
-                        val2    0: reread sector c2 error is reported (default)
+                        val2    value to set the C2 offset (default: 0)
+                        val3    0: reread sector c2 error is reported (default)
                                 1: reread all (or from first to last) sector
                         val3    first LBA to reread (default: 0)
-                        val4    last LBA to reread (default: end-of-sector)
+                        val4    first LBA to reread (default: 0)
+                        val5    last LBA to reread (default: end-of-sector)
                                 val3, 4 is used when val2 is 1
         /p      Dumping the AMSF from 00:00:00 to 00:01:74
                         For SagaFrontier Original Sound Track (Disc 3) etc.
@@ -301,7 +293,7 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         For output exe file info in detail
         /mr     Multi sector reading of the lead-out for 0xf1 drive
                         val     retry count (default 50)
-        Option (for CD SubChannel)
+Option (for CD SubChannel)
         /np     Not fix SubP
         /nq     Not fix SubQ
         /nr     Not fix SubRtoW
@@ -315,7 +307,7 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                         val     0: no read next sub (fast, but lack precision)
                                 1: read next sub (normal, this val is default)
                                 2: read next & next next sub (slow, precision)
-        Option (for DVD)
+Option (for DVD)
         /c      Log Copyright Management Information
         /rr     Retry reading when error occurs
                         val     Max retry value (default: 10)
