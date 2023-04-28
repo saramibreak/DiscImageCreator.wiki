@@ -236,12 +236,12 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                 Parse Alchohol 120/52 mds file and output to readable format
         merge <plextor image file> <optiarc image file>
                 merge the two files (for physical error protection)
-Option (generic)
+    Option (generic)
         /f      Use 'Force Unit Access' flag to delete the drive cache
                         val     delete per specified value (default: 1)
         /q      Disable beep
         /d      Generate hash SHA-224, SHA-256, SHA-384, SHA-512, XXH3 64, XXH3 128
-Option (for CD read mode)
+    Option (for CD read mode)
         /a      Add CD offset manually (Only Audio CD)
                         val     samples value
         /be     Use 0xbe as the opcode for Reading CD forcibly
@@ -293,7 +293,7 @@ Option (for CD read mode)
                         For output exe file info in detail
         /mr     Multi sector reading of the lead-out for 0xf1 drive
                         val     retry count (default 50)
-Option (for CD SubChannel)
+    Option (for CD SubChannel)
         /np     Not fix SubP
         /nq     Not fix SubQ
         /nr     Not fix SubRtoW
@@ -307,7 +307,7 @@ Option (for CD SubChannel)
                         val     0: no read next sub (fast, but lack precision)
                                 1: read next sub (normal, this val is default)
                                 2: read next & next next sub (slow, precision)
-Option (for DVD)
+    Option (for DVD)
         /c      Log Copyright Management Information
         /rr     Retry reading when error occurs
                         val     Max retry value (default: 10)
