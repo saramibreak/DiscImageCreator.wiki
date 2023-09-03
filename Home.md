@@ -169,15 +169,16 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
         DiscImageCreator.exe fd [DriveLetter] foo.bin
 
 ## All commands and options
+        /v      Print version
         cd <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/d] [/a (val)] [/aj] [/p]
-           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4) (val5)] [/f (val)] [/ms]
+           [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4) (val5)] [/f (val)]
            [/vn (val)] [/vnc] [/vnx] [/mscf] [/sf (val)] [/ss] [/np] [/nq] [/nr]
            [/nl] [/ns] [/s (val)]
                 Dump a CD from A to Z
                 For PLEXTOR or drive that can scramble Dumping
         swap <DriveLetter> <Filename> <DriveSpeed(0-72)> [/q] [/d] [/a (val)]
            [/be (str) or /d8] [/c2 (val1) (val2) (val3) (val4) (val5)] [/f (val)]
-           [/p] [/ms] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/nl] [/ns] [/s (val)] [/74]
+           [/p] [/sf (val)] [/ss] [/np] [/nq] [/nr] [/nl] [/ns] [/s (val)] [/74]
                 Dump a CD from A to Z using swap trick
                 For no PLEXTOR or drive that can't scramble dumping
         data <DriveLetter> <Filename> <DriveSpeed(0-72)> <StartLBA> <EndLBA+1>
@@ -250,12 +251,12 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
         /d8     Use 0xd8 as the opcode for Reading CD forcibly
         /c2     Continue reading CD to recover C2 error existing sector
                         val1    value to reread (default: 4000)
-                        val2    value to set the C2 offset (default: 0)
-                        val3    0: reread sector c2 error is reported (default)
+                        val2    reading speed when fixing the C2 error (default: same as the <DriveSpeed(0-72)>)
+                        val3    value to set the C2 offset (default: 0)
+                        val4    0: reread sector c2 error is reported (default)
                                 1: reread all (or from first to last) sector
-                        val3    first LBA to reread (default: 0)
-                        val4    first LBA to reread (default: 0)
-                        val5    last LBA to reread (default: end-of-sector)
+                        val5    first LBA to reread (default: 0)
+                        val6    last LBA to reread (default: end-of-sector)
                                 val3, 4 is used when val2 is 1
         /p      Dumping the AMSF from 00:00:00 to 00:01:74
                         For SagaFrontier Original Sound Track (Disc 3) etc.
@@ -263,8 +264,6 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                                        PX-704, 708, 712, 714, 716, 755, 760
         /r      Read CD from the reverse
                         For Alpha-Disc, Tages (very slow)
-        /ms     Read the lead-out of 1st session and the lead-in of 2nd session
-                        For Multi-session
         /74     Read the lead-out about 74:00:00
                         For ring data (a.k.a Saturn Ring) of Sega Saturn
         /sf     Scan file to detect protect. If reading error exists,
@@ -323,8 +322,7 @@ Compared with Friidump and Rawdump, dumping speed is very slow.
                             supports GC/Wii dumping
         /avdp   Use Anchor Volume Descriptor Pointer as file length
         /ps     The sector is padded when reading error occurs
-                        val     0: Padded by 0x00
-                        val     1: Padded by 0xAA
+                        val     Padded by specified hexadecimal number
         /re     Resume raw (GC/Wii) dumping
         /fix    Redump specified frame when completed raw (GC/Wii) dumping but failed to unscramble
                         val     frame number that unscrambler.exe showed in the command line screen
